@@ -1,0 +1,29 @@
+@baseUrl = http://localhost:5080
+
+### Create an order (coupon + bulk discount)
+POST {{baseUrl}}/api/orders
+Content-Type: application/json
+
+{
+  "customerEmail": "jane@example.com",
+  "customerName": "Jane Doe",
+  "shippingAddress": "1 Main St",
+  "currency": "USD",
+  "promotionCode": "SAVE10",
+  "items": [
+    { "productId": 1, "quantity": 10 },
+    { "productId": 2, "quantity": 1 }
+  ]
+}
+
+### Validation failure (unsupported currency)
+POST {{baseUrl}}/api/orders
+Content-Type: application/json
+
+{
+  "customerEmail": "jane@example.com",
+  "customerName": "Jane Doe",
+  "shippingAddress": "1 Main St",
+  "currency": "JPY",
+  "items": [ { "productId": 1, "quantity": 1 } ]
+}
